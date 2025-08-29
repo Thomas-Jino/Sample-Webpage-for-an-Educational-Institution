@@ -1,0 +1,306 @@
+:root {
+    --primary-color: rgba(30, 95, 95, 1);
+    --accent-color: rgba(212, 175, 55, 1);
+    --text-light: #ffffff;
+    --text-dark: #000000;
+    --footer-bg: rgba(30, 30, 30, 1);
+    --hover-color: #e63946;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    background-image: url('images/school-bg.jpg');
+    background-size: cover;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+    cursor: url('images/cursor1.png'), auto;
+  }
+  body.fade-out {
+    opacity: 0;
+  }
+  body.fade-in {
+    opacity: 1;
+  }
+  .header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .header-container {
+    max-width: 1200px;
+    display: grid;
+    grid-template: auto auto / 80px auto;
+    padding: 10px;
+    width: 100%;
+  }
+  
+  .logo-image {
+    grid-row: span 2;
+    width: 80px;
+    height: 80px;
+    padding-left: 5px;
+    margin-top: 10px;
+  }
+  
+  .header-text {
+    padding-left: 20px;
+  }
+  
+  .heading-text {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 22px;
+    align-self: end;
+  }
+  
+  .qoute-text {
+    color: var(--text-light);
+    font-size: 16px;
+    font-weight: bold;
+    text-align: right;
+    align-self: start;
+  }
+  
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1000px;
+    padding: 10px 20px;
+    margin-top: 1px;
+    background-color: var(--text-light);
+    box-shadow: 10px 10px 5px rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+  }
+  
+  .dropdown {
+    position: relative;
+  }
+  
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+  }
+  
+  .dropdown-content a {
+    color: var(--text-dark);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+  }
+  
+  .dropdown-content a:hover {
+    background-color: #f1f1f1;
+  }
+  
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  
+  button {
+    background-color: transparent;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--text-dark);
+    cursor: url('images/cursor2.png'), auto;
+  }
+  
+  button:hover {
+    color: var(--primary-color);
+    border-radius: 5px;
+  }
+  span {
+    color: var(--primary-color);
+  }
+  a {
+    background-color: transparent;
+    text-decoration: none;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--text-dark);
+    cursor: url('images/cursor2.png'), auto;
+  }
+
+  a:hover {
+    color: var(--primary-color);
+    border-radius: 5px;
+  }
+  .body-container {
+    display: grid;
+    grid-template: 1fr , repeat(2, 1fr) / repeat(2, 1fr);
+    max-width: 1200px;
+    gap: 20px;
+    text-align: left;
+    justify-self: center;
+    padding-top: 250px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px; 
+  }
+  .heading {
+    grid-column: 1/span 2 ;
+    grid-row: 1;
+    color: var(--text-light);
+    text-align: center;
+  }
+  .introduction , .our-school , .our-mission , .classes{
+    color: var(--footer-bg);
+    background-color: rgba(255, 255, 255, 0.568);
+    box-shadow: 1px 6px 5px rgba(0, 0, 0, 0.2);
+    border-style: solid;
+    border-width: 3px;
+    border-color: var(--primary-color);
+    border-radius: 10px;
+    padding: 10px;
+    transition: all 0.3s ease;
+  }
+  .introduction:hover , .our-school:hover , .our-mission:hover , .classes:hover{
+    box-shadow: 1px 6px 15px rgba(0, 0, 0, 0.4);
+    transform: scale(1.02);
+  }
+  @media (max-width: 375px) {
+    .body-container {
+      padding: 10px;
+      padding-top: 275px;
+    }
+  }
+  @media (max-width : 320px) {
+    .body-container {
+      padding-left: 40px;
+    }
+  }
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-color: var(--footer-bg);
+    color: var(--text-light);
+    padding: 20px;
+    margin-top: 80px;
+    min-width: 347px;
+  }
+  
+  .footer-column {
+    flex: 1;
+    margin: 0 20px;
+    min-width: 200px;
+  }
+  
+  .footer-h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--hover-color);
+    padding-left: 10px;
+  }
+  
+  .footer-paragraph {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d1d1d1;
+  }
+  
+  .footer-links {
+    list-style: none;
+  }
+  
+  .footer-links li {
+    margin-bottom: 10px;
+  }
+  
+  .footer-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 14px;
+  }
+  
+  .footer-links a:hover {
+    color: var(--hover-color);
+  }
+  
+  .social-icons {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .social-icons img {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .social-icons img:hover {
+    transform: scale(1.1);
+  }
+  
+  .footer-bottom {
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+  }
+  
+  .footer-text1,
+  .footer-text2 {
+    color: var(--text-light);
+    text-align: center;
+  }
+  
+  .footer-text1 {
+    font-size: 15px;
+  }
+  
+  .footer-text2 {
+    font-size: 12px;
+  }
+
+.name-credit {
+    color: var(--text-light);
+    font-size: 0.9em;
+}
+.name-credit:hover {
+  color: var(--hover-color);
+}
+
+  @media (max-width: 768px) {
+    .heading-text {
+      font-size: 18px;
+    }
+  
+    .qoute-text {
+      font-size: 14px;
+    }
+  
+    .menu {
+      gap: 20px;
+    }
+  
+    .dropdown-content {
+      min-width: 140px;
+    }
+  }
+  
+  @media (max-width: 425px) {
+    .body-container {
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+}
